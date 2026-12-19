@@ -96,6 +96,19 @@ function login() {
   document.getElementById("password").value = "";
 }
 </script>
+<button onclick="showUsername()">
+  Show Saved Username
+</button>
 
+<p id="saved"></p>
+
+<script>
+function showUsername() {
+  let user = localStorage.getItem("testUsername");
+
+  document.getElementById("saved").textContent =
+    user || "No username saved";
+}
+</script>
 </body>
 </html>
