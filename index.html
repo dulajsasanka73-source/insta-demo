@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Login Demo</title>
+
+<title>Instagram Demo</title>
 
 <style>
 * {
@@ -19,6 +20,7 @@ body {
 
 .container {
   width: 350px;
+  max-width: 92%;
   margin: 65px auto;
   text-align: center;
 }
@@ -68,19 +70,19 @@ button {
   color: #777;
   margin-top: 20px;
 }
-
 </style>
 </head>
 
 <body>
 
 <div class="container">
+
   <div class="login-box">
 
-    <div class="logo">Social Demo</div>
+    <div class="logo">Instagram</div>
 
     <div class="demo">
-      DEMONSTRATION PAGE
+      UNOFFICIAL DEMONSTRATION
     </div>
 
     <form id="demoForm">
@@ -88,34 +90,40 @@ button {
       <input
         type="text"
         placeholder="Username"
+        autocomplete="off"
         required
       >
 
       <input
         type="password"
         placeholder="Demo password (not saved)"
+        autocomplete="off"
         required
       >
 
-      <button type="submit">Try Demo</button>
+      <button type="submit">Log in</button>
 
     </form>
 
     <div class="note">
-      Demo only. No credentials are collected or transmitted.
+      Unofficial demo only.
+      No credentials are collected or transmitted.
     </div>
 
   </div>
+
 </div>
 
 <script>
 document.getElementById("demoForm")
 .addEventListener("submit", function(event) {
+
   event.preventDefault();
 
-  alert("This is a demonstration page. No login data was saved.");
+  alert("Demo only. No login information was saved.");
 
   this.reset();
+
 });
 </script>
 
