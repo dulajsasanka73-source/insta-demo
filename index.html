@@ -4,111 +4,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Test Login</title>
+<title>Social Login Demo</title>
 
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f2f2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+* {
+  box-sizing: border-box;
 }
 
-.box {
-  background: white;
-  width: 300px;
-  padding: 30px;
-  border: 1px solid #ddd;
+body {
+  margin: 0;
+  background: #fafafa;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 350px;
+  margin: 65px auto;
   text-align: center;
 }
 
-h2 {
-  color: #333;
+.login-box {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 35px 30px;
+}
+
+.logo {
+  font-family: cursive;
+  font-size: 42px;
+  margin-bottom: 30px;
+  color: #262626;
+}
+
+.demo {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 20px;
 }
 
 input {
-  box-sizing: border-box;
   width: 100%;
-  padding: 13px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
 }
 
 button {
   width: 100%;
-  padding: 13px;
-  background: #2463eb;
+  padding: 10px;
+  margin-top: 10px;
+  background: #3897f0;
   color: white;
   border: none;
   border-radius: 5px;
-  margin-top: 10px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-#result {
-  margin-top: 15px;
-  color: green;
+.note {
+  font-size: 12px;
+  color: #777;
+  margin-top: 20px;
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="box">
-  <h2>My Test Login</h2>
-  <p>Personal testing only</p>
+<div class="container">
+  <div class="login-box">
 
-  <input id="username"
-    type="text"
-    placeholder="Test Username">
+    <div class="logo">Social Demo</div>
 
-  <input id="password"
-    type="text"
-    placeholder="Test Password">
+    <div class="demo">
+      DEMONSTRATION PAGE
+    </div>
 
-  <button onclick="login()">Test Login</button>
+    <form id="demoForm">
 
-  <p id="result"></p>
+      <input
+        type="text"
+        placeholder="Username"
+        required
+      >
+
+      <input
+        type="password"
+        placeholder="Demo password (not saved)"
+        required
+      >
+
+      <button type="submit">Try Demo</button>
+
+    </form>
+
+    <div class="note">
+      Demo only. No credentials are collected or transmitted.
+    </div>
+
+  </div>
 </div>
 
 <script>
-function login() {
-  const username =
-    document.getElementById("username").value;
+document.getElementById("demoForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-  const password =
-    document.getElementById("password").value;
+  alert("This is a demonstration page. No login data was saved.");
 
-  if (!username || !password) {
-    document.getElementById("result").textContent =
-      "Please enter test details";
-    return;
-  }
-
-  localStorage.setItem("testUsername", username);
-
-  document.getElementById("result").textContent =
-    "Test Login Successful!";
-
-  document.getElementById("password").value = "";
-}
+  this.reset();
+});
 </script>
-<button onclick="showUsername()">
-  Show Saved Username
-</button>
 
-<p id="saved"></p>
-
-<script>
-function showUsername() {
-  let user = localStorage.getItem("testUsername");
-
-  document.getElementById("saved").textContent =
-    user || "No username saved";
-}
-</script>
 </body>
 </html>
